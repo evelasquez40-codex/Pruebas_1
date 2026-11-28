@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<manifest identifier="HSC-MOTOR-2-0-PROTOTIPO" version="1.0"
+<manifest identifier="HSC-MOTOR-2-0-PROTOTIPO-V2" version="1.0"
   xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2"
   xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -8,9 +8,9 @@
   <metadata><schema>ADL SCORM</schema><schemaversion>1.2</schemaversion></metadata>
   <organizations default="ORG">
     <organization identifier="ORG">
-      <title>Motor 2.0 · Prototipo genérico (no es una lección real)</title>
+      <title>Motor 2.0 · Prototipo sobre el motor HSC (no es una lección real)</title>
       <item identifier="ITEM1" identifierref="RES1" isvisible="true">
-        <title>Motor 2.0 · Prototipo genérico</title>
+        <title>Motor 2.0 · Prototipo sobre el motor HSC</title>
         <adlcp:masteryscore>70</adlcp:masteryscore>
       </item>
     </organization>

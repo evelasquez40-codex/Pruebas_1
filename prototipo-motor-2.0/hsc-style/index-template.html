@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="hsc-build" content="HSC-MOTOR-2-0-PROTOTIPO">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motor 2.0 · Prototipo sobre el motor HSC</title>
+<style>
+{{ENGINE_CSS}}
+/* ══ Capas nuevas de la 2.0 — todo lo demás (sidebar, tarjetas, carrusel, botones) es el motor ya existente ══ */
+.hsc-icon-em{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.mastery-box{margin:0 10px 14px;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;}
+.mastery-box .mt{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.65);font-weight:800;margin-bottom:8px;}
+.mastery-row{display:flex;justify-content:space-between;font-size:12px;color:#fff;margin-bottom:3px;}
+.mastery-bar{height:5px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;margin-bottom:8px;}
+.mastery-bar i{display:block;height:100%;background:#ffd166;}
+.adaptive-note{background:#fff7e6;border:1px solid #f0d8a8;border-left:5px solid #e0a82e;border-radius:12px;padding:12px 16px;margin:14px 0;font-size:14.5px;color:#5c4512;}
+.reorder-row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:8px;}
+.reorder-row.ok{border:2px solid #27ae60;background:#eafaf0;}
+.reorder-row.no{border:2px solid #e74c3c;background:#fdecea;}
+.reorder-row .sent{flex:1;margin:0;}
+.cc-row{display:flex;align-items:center;gap:10px;margin:10px 0;}
+.caption-box{min-height:40px;background:var(--lt);border-radius:10px;padding:10px 14px;font-size:15px;color:var(--navy);font-weight:700;}
+.transcript{margin-top:10px;max-height:160px;overflow-y:auto;font-size:13.5px;color:#555;}
+.transcript p{margin:0 0 6px;}
+.transcript p.active{color:var(--navy);font-weight:800;}
+.ev-log code{display:block;background:#0e1430;color:#cfe3ff;font-size:11.5px;padding:10px 12px;border-radius:8px;margin:6px 0;white-space:pre-wrap;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button id="menuBtn" class="menu-btn" aria-label="Menú">☰</button>
+    <div><div class="title">Motor 2.0</div><div class="subtitle">Prototipo sobre el motor HSC · no es una lección real</div></div>
+  </div>
+  <div class="tb-user"><span class="u" id="tb-user" style="display:none;"></span><span class="t" id="tb-time">⏱ 0:00</span><span class="pts" id="g-pts">0 pts</span></div>
+</div>
+<div id="resumeModal"><div class="rm-box"><div class="em">👋</div><h2 id="rm-title">¡Bienvenido!</h2><p id="rm-text"></p><div class="rm-btns"><button class="b b-go" id="rm-go">▶ Continuar</button><button class="b b-sec" id="rm-restart">↺ Empezar de nuevo</button></div></div></div>
+
+<div class="shell" id="shell">
+  <nav class="sidebar" id="sidebar" aria-label="Navegación de la lección">
+    <div class="hsc-brand-row">
+      <div class="hsc-brand"><span class="hsc-logo"><span class="hsc-icon-em" style="font-size:22px;">🧭</span></span><span class="hsc-copy"><span class="hsc-name">Motor 2.0</span><span class="hsc-detail">Prototipo genérico</span></span></div>
+      <button type="button" class="hsc-toggle" id="sideToggle" aria-label="Contraer menú" aria-expanded="true" aria-controls="sidebar" title="Contraer menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"></path></svg></button>
+    </div>
+    <div class="hsc-adventure"><div><h2>Mi aventura</h2><p>Prototipo · Pensamiento crítico</p></div><span class="hsc-icon-em" style="width:56px;height:56px;font-size:30px;border-radius:50%;">🧠</span></div>
+    <div class="hsc-progress"><div><div class="hsc-progress-title">Tu progreso</div><div class="hsc-progress-cap" id="progText">0 de 4 actividades</div></div><div class="hsc-progress-pct" id="progPct" aria-hidden="true">0%</div><div class="hsc-progress-bar" role="progressbar" aria-label="Actividades completadas" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" id="progBarWrap"><i id="progBar"></i></div></div>
+    <div class="mastery-box" id="masteryBox"></div>
+    <div class="hsc-group"><h3 class="hsc-group-title" id="grpPadres">PARA LOS PADRES</h3><ul class="hsc-list" aria-labelledby="grpPadres">
+        <li><button type="button" class="side-item hsc-nav-item active" data-s="s20" aria-current="page"><span class="hsc-icon-em">🧭</span><span class="hsc-body"><span class="hsc-label">Guía de acompañamiento</span><span class="hsc-here">Estás aquí</span></span><svg class="hsc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></li>
+        <li><button type="button" class="side-item hsc-nav-item" data-s="s21"><span class="hsc-icon-em">💡</span><span class="hsc-body"><span class="hsc-label">Guía de apoyos</span><span class="hsc-here">Estás aquí</span></span><svg class="hsc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></li>
+    </ul></div>
+    <div class="hsc-group"><h3 class="hsc-group-title" id="grpNinos">PARA LOS ESTUDIANTES</h3><ul class="hsc-list" aria-labelledby="grpNinos">
+        <li><button type="button" class="side-item hsc-nav-item" data-s="s22"><span class="hsc-icon-em">📖</span><span class="hsc-body"><span class="hsc-label">Introducción</span><span class="hsc-here">Estás aquí</span></span><svg class="hsc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></li>
+        <li><button type="button" class="side-item hsc-nav-item" data-s="s23"><span class="hsc-icon-em">🧪</span><span class="hsc-body"><span class="hsc-label">Radar inicial</span><span class="hsc-here">Estás aquí</span></span><svg class="hsc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></li>
+        <li><button type="button" class="side-item hsc-nav-item" data-s="a1" id="sideActGroup"><span class="hsc-icon-em">🎯</span><span class="hsc-body"><span class="hsc-label">Actividades interactivas</span><span class="hsc-here">Estás aquí</span></span><span class="hsc-badge" id="actProgress">0/4</span><svg class="hsc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></li>
+        <li><button type="button" class="side-item hsc-nav-item" data-s="s25"><span class="hsc-icon-em">🏁</span><span class="hsc-body"><span class="hsc-label">Resumen y Test</span><span class="hsc-here">Estás aquí</span></span><svg class="hsc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></li>
+    </ul></div>
+    <div class="hsc-footer"><ul class="hsc-list" aria-label="Acceso final">
+        <li><button type="button" class="side-item hsc-nav-item final" data-s="s26"><img class="hsc-icon-em" style="display:none" alt=""><span class="hsc-icon-em">⭐</span><span class="hsc-body"><span class="hsc-label">Final Score</span><span class="hsc-here">Estás aquí</span></span><svg class="hsc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></li>
+        <li><button type="button" class="side-item hsc-nav-item" data-s="s27"><span class="hsc-icon-em">📊</span><span class="hsc-body"><span class="hsc-label">Panel docente (prototipo)</span><span class="hsc-here">Estás aquí</span></span><svg class="hsc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button></li>
+    </ul></div>
+  </nav>
+
+  <div class="side-scrim" id="sideScrim"></div>
+  <div class="content">
+    <div id="actArrows">
+      <button class="act-arrow left" id="actArrowLeft" title="Actividad anterior" data-lbl="Atrás">&#8249;</button>
+      <button class="act-arrow right" id="actArrowRight" title="Siguiente actividad" data-lbl="Siguiente">&#8250;</button>
+    </div>
+    <div class="act-header" id="act-hdr">🧭 Guía de acompañamiento <span class="act-pts" id="act-pts">0 pts</span></div>
+
+    <div class="area" id="area">
+
+      <!-- S20 GUÍA DE ACOMPAÑAMIENTO -->
+      <div class="screen active" id="s20">
+        <div class="instr" style="margin-bottom:10px;">🧭 Guía de acompañamiento — qué trae este prototipo y por qué.</div>
+        <div class="info-wrap">
+          <div class="info-card"><h3>🎯 Qué demuestra este prototipo</h3><p>Es el mismo motor visual e interactivo que ya usamos en las lecciones de HSC (este panel, estas tarjetas, esta persistencia), con cuatro capas nuevas encima: dominio por competencia, una ruta adaptativa explicada, un registro con forma xAPI listo para un LRS, y subtítulos/transcripción siempre visibles en el contenido narrado.</p></div>
+          <div class="info-card"><h3>📘 Contenido</h3><p><span class="info-badge">Genérico</span>Los textos (recreos, plantas, un río, un argumento sobre reciclar) son inventados para esta prueba — no son contenido real de ninguna materia.</p></div>
+          <div class="info-card"><h3>🧠 Qué mirar</h3><ul><li>El "Radar inicial": si fallas la primera pregunta, el motor agrega un refuerzo y te explica por qué.</li><li>La barra de "Dominio" en el panel izquierdo, que se actualiza en vivo por competencia.</li><li>El "Panel docente", que muestra el mismo registro que alimentaría un LRS real.</li></ul></div>
+        </div>
+      </div>
+
+      <!-- S21 GUÍA DE APOYOS -->
+      <div class="screen" id="s21">
+        <div class="instr" style="margin-bottom:10px;">💡 Guía de apoyos — accesibilidad de este prototipo.</div>
+        <div class="info-wrap">
+          <div class="grid2">
+            <div class="info-card">👁️ <strong>Apoyo visual:</strong> mismos tamaños, contraste y tarjetas del motor ya aprobado.</div>
+            <div class="info-card">👂 <strong>Apoyo auditivo:</strong> la actividad narrada trae subtítulo sincronizado y transcripción completa, siempre visibles — nunca opcionales.</div>
+            <div class="info-card">✋ <strong>Apoyo motor:</strong> reordenar es por botones ▲▼, no por arrastre.</div>
+            <div class="info-card">💬 <strong>Apoyo emocional:</strong> el refuerzo adaptativo se explica siempre en pantalla; nunca es una ruta oculta.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- S22 INTRODUCCIÓN -->
+      <div class="screen" id="s22">
+        <div class="cover-wrap" id="introStage">
+          <div class="intro-slide active" data-i="1">
+            <div class="ill"><span style="font-size:88px;">🧭</span></div>
+            <div class="itxt"><h1>Hola, explorador</h1><p>Este es un <span class="kw y">prototipo</span> del motor 2.0: mismo panel, mismas tarjetas — con dominio por competencia y una ruta que se adapta a ti.</p><button class="say speak" data-say="Hola, explorador. Este es un prototipo del motor 2.0.">🔊 Escuchar</button></div>
+          </div>
+          <div class="intro-slide" data-i="2">
+            <div class="ill"><span style="font-size:88px;">🧠</span></div>
+            <div class="itxt"><h1>Vamos a practicar</h1><p>Idea principal, causa y efecto, y argumentar con un ejemplo — en ese orden, con un radar inicial antes de empezar.</p><button class="say speak" data-say="Vamos a practicar idea principal, causa y efecto, y argumentar con un ejemplo.">🔊 Escuchar</button><br><button class="cover-start" onclick="window._goNext('s23')">Empezar »</button></div>
+          </div>
+          <div class="intro-dots" id="introDots"><div class="intro-dot active" data-i="1"></div><div class="intro-dot" data-i="2"></div></div>
+        </div>
+        <button class="act-arrow left" id="introBack" data-lbl="Atrás" style="position:absolute;left:8px;top:50%;">&#8249;</button>
+        <button class="act-arrow right" id="introNext" data-lbl="Siguiente" style="position:absolute;right:8px;top:50%;">&#8250;</button>
+      </div>
+
+      <!-- S23 RADAR INICIAL (diagnóstico adaptativo) -->
+      <div class="screen" id="s23">
+        <div class="instr" style="margin-bottom:10px;">🧪 Radar inicial — 3 preguntas rápidas, sin calificar, para ajustar tu ruta.</div>
+        <div class="abody" id="diagRoot"></div>
+      </div>
+
+      <!-- A1 IDEA PRINCIPAL -->
+      <div class="screen" id="a1"><div class="instr">🎯 Encuentra la idea principal — lee y elige la frase que resume todo el texto.</div><div id="a1Grid"></div></div>
+
+      <!-- R1 REFUERZO (se inserta solo si el radar lo pide) -->
+      <!-- esta sección se crea dinámicamente, ver mountReinforcementScreen() -->
+
+      <!-- A2 COMPLETA EL ARGUMENTO -->
+      <div class="screen" id="a2"><div class="instr">✍️ Completa el argumento — escribe un ejemplo corto y concreto.</div><div id="a2Grid"></div></div>
+
+      <!-- A3 ORDENA LA SECUENCIA CAUSAL -->
+      <div class="screen" id="a3"><div class="instr">🔗 Ordena la secuencia causal — usa las flechas ▲▼, del primero al último.</div><div class="card" id="a3Card"></div></div>
+
+      <!-- A4 ESCUCHA Y RESPONDE (narrado con subtítulos + transcripción) -->
+      <div class="screen" id="a4"><div class="instr">🎧 Escucha y responde — con subtítulos y transcripción siempre disponibles.</div><div class="card" id="a4Card"></div></div>
+
+      <!-- S25 RESUMEN Y TEST -->
+      <div class="screen" id="s25">
+        <div class="instr" style="margin-bottom:10px;">🏁 Repasa lo aprendido y luego responde el test.</div>
+        <div class="sum-track-wrap"><div class="sum-track" id="sumTrack">
+          <div class="sum-slide" data-t="1 · Lo que practicamos"><div class="ill sum-ill"><span style="font-size:70px;">🧠</span></div><div class="itxt"><h1>Tres habilidades</h1><p>Idea principal · causa y efecto · argumentar con un ejemplo.</p></div></div>
+          <div class="sum-slide" data-t="2 · Mi reflexión"><div class="ill sum-ill"><span style="font-size:70px;">💭</span></div><div class="itxt"><h1>Mi reflexión</h1><span class="reflection-status">Actividad libre · no califica.</span><p>¿Cuál de las tres te costó más?</p><textarea class="reflex-box" id="reflexBox" placeholder="Escribe aquí..."></textarea></div></div>
+          <div class="sum-slide sum-test" data-t="3 · Test final"><div class="card test-card" style="width:100%;margin-top:0;"><h1 style="color:var(--ink);font-size:26px;margin:0 0 10px;">✏️ Test final</h1><div class="test-track-wrap"><div class="test-track" id="testTrack"></div></div><div class="test-nav"><button type="button" class="b b-back" id="testPrev">‹ Anterior</button><div class="intro-dots" id="testDots"></div><button type="button" class="b b-pri" id="testNext">Siguiente ›</button></div></div></div>
+        </div></div><div class="intro-dots" id="sumDots"></div>
+      </div>
+
+      <!-- S26 FINAL SCORE -->
+      <div class="screen" id="s26">
+        <div class="sc-wrap">
+          <div class="sc-emoji" id="sc-e">🏆</div>
+          <div class="sc-title" id="sc-t">¡Bien hecho!</div>
+          <table class="sc-table" id="sc-tb"></table>
+          <button class="b b-pri" id="sc-retry">Intentar de nuevo</button>
+        </div>
+      </div>
+
+      <!-- S27 PANEL DOCENTE (prototipo) -->
+      <div class="screen" id="s27">
+        <div class="instr" style="margin-bottom:10px;">📊 Panel docente (prototipo) — lo que hoy viajaría a un LRS.</div>
+        <div class="abody">
+          <div class="info-card">En producción esto lo vería el acudiente/docente fuera del SCORM, alimentado por un LRS real. Aquí se muestra el mismo registro que el motor ya genera, en forma de sentencias xAPI.</div>
+          <div class="ev-log" id="evLog"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="sbar">
+      <span id="sbar-back"></span>
+      <span id="sbar-prog"></span>
+      <span class="fb" id="g-fb" role="status" aria-live="polite"></span>
+      <span id="sbar-btns"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>
